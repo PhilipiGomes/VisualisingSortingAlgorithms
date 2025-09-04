@@ -1,0 +1,12 @@
+elif t in ("OddsOrdered,EvensScrambled", "OddsOrdered,EvensReverse"):
+            # separa mantendo ordem dos ímpares e pares
+            odds  = [v for v in a if v % 2 == 0]  # pares
+            evens = [v for v in a if v % 2 != 0]  # ímpares
+
+            if t == "OddsOrdered,EvensScrambled":
+                random.shuffle(evens)
+            else:  # "OddsOrdered,EvensReverse"
+                evens.reverse()
+
+            # recria alternando
+            a[:] = [x for pair in zip(evens, odds) for x in pair]
